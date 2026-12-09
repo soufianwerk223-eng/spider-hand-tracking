@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "com.unity.xr.hands": "1.7.3",
+    "com.unity.modules.xr": "1.0.0"
+  }
+}
