@@ -2,7 +2,7 @@
 
 A Unity VR prototype for using your real hands to swing between buildings, climb with open palms and switch wrist gadgets between swing webs and web pellets.
 
-This first GitHub milestone is the **hand-tracking module and its checks**. It is not the full game or an installable Quest build.
+The repository root is the **hand-tracking demo and its checks**. The latest [game source snapshot](game-source/v59/README.md) includes swinging, drone combat, the rooftop suit up, and the Unity tests. It does not include third-party assets or an installable Quest build.
 
 - `SkylineHands.cs` reads XR hand joints and distinguishes open hands, fists, pinches and the web gesture.
 - `SkylineGesture.cs` decides when a pose is deliberate and when to release, even if the camera briefly loses the hand.
