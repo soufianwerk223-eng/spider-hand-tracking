@@ -35,3 +35,53 @@ internal sealed class SkylineModeTap
     }
 }
 
+#if UNITY_EDITOR
+public static class SkylineModeTapChecks
+{
+    public static void Run()
+    {
+        foreach (int hz in new[] {45,72,90,120})
+        {
+            float dt = 1f/hz;
+
+            void Check(bool success, string label)
+            {
+                if (!success) throw new System.Exception($"Wrist tap at {hz} Hz: {label}");
+            }
+
+            var tap = new SkylineModeTap();
+            int toggles = 0;
+            void Move(float start, float end, float seconds, bool faceShooter = true)
+            {
+                int frames = Mathf.CeilToInt(seconds/dt);
+                Vector3 normal = faceShooter ? Vector3.back : Vector3.forward;
+                for (int i=1;i<=frames;i++)
+                    if (tap.Sample(Vector3.forward*Mathf.Lerp(start,end,(float)i/frames),normal,true,dt))
+                        toggles++;
+            }
+
+            Move(.20f,.20f,.10f);
+            Move(.20f,.08f,.15f);
+            Move(.08f,.08f,.35f);
+            Check(toggles==1,"quick tap fires once even when held");
+            Move(.08f,.20f,.29f);
+            Move(.20f,.08f,.15f);
+            Check(toggles==2,"retreat rearms the next tap");
+
+            tap = new SkylineModeTap();
+            toggles = 0;
+            Move(.20f,.20f,.10f);
+            Move(.20f,.08f,.40f);
+            Move(.08f,.20f,.12f);
+            Check(toggles==0,"slow inward and quick outward movements never fire");
+            Move(.20f,.08f,.15f,false);
+            Check(toggles==0,"palm facing away never fires");
+            Move(.08f,.20f,.29f);
+            tap.Sample(Vector3.forward*.14f,Vector3.back,false,dt);
+            Move(.09f,.08f,.25f);
+            Check(toggles==0,"reacquiring inside the contact zone never fires");
+        }
+        Debug.Log("SKYLINE_MODE_TAP_OK quick tap, hold, rearm, slow reach, palm direction and tracking loss at four sample rates");
+    }
+}
+#endif
