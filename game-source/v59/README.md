@@ -18,9 +18,9 @@ This snapshot contains the Unity gameplay scripts, shaders, build scripts and pa
 | Catch and climb the swing arc | Close a fist after a swing web attaches. Pull the hand backward for a boost without letting go. |
 | Two-web slingshot | Attach to two different points, close both fists for about 0.6 seconds, and open either hand to launch. |
 | Swing through a ring | Aim through the opening from either side. The preview points to the far attachment. |
-| Chain drone hits | Use amber pellets and move your aim to the next drone as soon as the first is defeated. Cover still blocks your shot. |
+| Chain drone hits | Use Web Shot mode and move your aim to the next drone as soon as the first is defeated. Cover still blocks your shot. |
 | Put on or remove the mask | Lift it with both hands and pull it close to your face, then hold briefly. Grip both sides and pull it away to remove it. |
 
 ## Verification
 
-Built with Unity 6000.2.2f1. The Windows player smoke run exited successfully. It verified eight rings from both directions, a four-pellet chain across two drones, both hands releasing a midair two-web launch, the immediate pull boost, wind at speed, and deliberate mask fitting and removal. Also passed the existing defense, Atlas, photo, inventory and comfort checks. Android v0.59.0 was built and its arm64 package metadata checked. v59 has not been playtested on the headset.
+Built with Unity 6000.2.2f1. The Windows player smoke run exited successfully. It verified eight rings from both directions, a four-shot chain across two drones, both hands releasing a midair two-web launch, the immediate pull boost, wind at speed, and deliberate mask fitting and removal. Also passed the existing defense, Atlas, photo, inventory and comfort checks. Android v0.59.0 was built and its arm64 package metadata checked. v59 has not been playtested on the headset.

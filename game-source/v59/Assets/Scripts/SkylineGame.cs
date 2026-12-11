@@ -351,7 +351,7 @@ public sealed class SkylineGame : MonoBehaviour
             noteUntil = Time.time+2f;
         }
         atlas.Update(Mathf.Min(Time.deltaTime,.04f));
-        if (atlas.Caught && !bossWasCaught) ShowBossNote("ATLAS CAUGHT\nUSE AMBER PELLETS ON THE GREEN CORE",3.6f);
+        if (atlas.Caught && !bossWasCaught) ShowBossNote("ATLAS CAUGHT\nUSE WEB SHOT ON THE CORE",3.6f);
         if (atlas.Defeated && !bossWasDefeated) ShowBossNote("ATLAS DEFEATED",5f);
         bossWasCaught=atlas.Caught;
         bossWasDefeated=atlas.Defeated;
@@ -730,7 +730,7 @@ public sealed class SkylineGame : MonoBehaviour
         {
             var h=tracked[i];
             if (atlas.ReadStart(i,rig.TransformPoint(h.Points[6]+height),free && h.Visible && h.Valid[6] && !h.Grab && !h.WebPose,dt))
-                ShowBossNote("ATLAS ACTIVE  •  EAST AVENUE\nGREEN MODE: WEB THE SIX ORANGE SOCKETS",5f);
+                ShowBossNote("ATLAS ACTIVE  •  EAST AVENUE\nCLIMB WEB: WEB THE SIX SOCKETS",5f);
         }
     }
 
@@ -1070,7 +1070,7 @@ public sealed class SkylineGame : MonoBehaviour
         if (smoke) modeChecks++;
         note = labels[index] + (g.Mode switch
         {
-            WebMode.Pellets => ": WEB PELLETS", WebMode.Climb => ": CLIMB WEB",
+            WebMode.Pellets => ": WEB SHOT", WebMode.Climb => ": CLIMB WEB",
             WebMode.Bomb => ": WEB BOMB", WebMode.Shock => ": SHOCK WEB",
             WebMode.Shield => ": WEB SHIELD\nHOLD THE WEB POSE AT THE DRONE", _ => ": SWING WEB"
         });
@@ -1738,7 +1738,7 @@ public sealed class SkylineGame : MonoBehaviour
         if (keys.f8Key.wasPressedThisFrame) RooftopOption(2);
         if (keys.f9Key.wasPressedThisFrame) RooftopOption(3);
         if (keys.tKey.wasPressedThisFrame && Vector3.Distance(rig.position,Spawn)<2.2f && atlas.Start())
-            ShowBossNote("ATLAS ACTIVE  •  EAST AVENUE\nGREEN MODE: WEB THE SIX ORANGE SOCKETS",5f);
+            ShowBossNote("ATLAS ACTIVE  •  EAST AVENUE\nCLIMB WEB: WEB THE SIX SOCKETS",5f);
         if (keys.mKey.wasPressedThisFrame && Vector3.Distance(rig.position,Spawn) < 2.4f && gearCase.Ready) mask?.Toggle();
         if (keys.digit1Key.wasPressedThisFrame) ToggleMode(0);
         if (keys.digit2Key.wasPressedThisFrame) ToggleMode(1);

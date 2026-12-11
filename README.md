@@ -1,6 +1,6 @@
 # Spider Hand Tracking
 
-Een VR-prototype voor de Quest 3S. Maak het webgebaar om tussen gebouwen te slingeren of zet je handpalmen tegen een muur om omhoog te klimmen. Tik met je open hand tegen je pols om van slingerweb naar webprojectiel te wisselen.
+Een VR-prototype voor de Quest 3S. Maak het webgebaar om tussen gebouwen te slingeren of zet je handpalmen tegen een muur om omhoog te klimmen. Tik met je open hand tegen je pols om van Swing Web naar Web Shot te wisselen.
 
 In de hoofdmap staat de demo voor handtracking. De [momentopname van de gamecode](game-source/v59/README.md) laat ook het slingeren, de drones en het aantrekken van je uitrusting zien. Er zit geen installeerbare Quest-versie bij.
 
