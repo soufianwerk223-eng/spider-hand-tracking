@@ -5,6 +5,11 @@ internal sealed class SkylineModeTap
 {
     const float Contact = .105f;
     const float Rearm = .17f;
+    const float TapCooldown = .22f;
+    const float MinApproachSpeed = .5f;
+    const float MaxApproachStep = .20f;
+    const float MinDirectionDistance = .005f;
+    const float MinPalmAlignment = .32f;
     float previous, sinceTap = 1f;
     bool sawPalm, armed;
 
@@ -17,19 +22,21 @@ internal sealed class SkylineModeTap
         }
         sinceTap += dt;
         float distance = fromShooter.magnitude;
-        float approach = previous-distance;
+        float approach = previous - distance;
         if (distance > Rearm) armed = true;
         bool crossed = sawPalm && armed && previous > Contact && distance <= Contact;
         sawPalm = true;
         previous = distance;
         if (!crossed) return false;
         armed = false;
-        return sinceTap > .22f && approach >= .5f*dt && approach < .20f &&
-            distance > .005f && Vector3.Dot(palmNormal,-fromShooter/distance) > .32f && Take();
-    }
+        if (!(sinceTap > TapCooldown && distance > MinDirectionDistance)) return false;
+        if (!(approach >= MinApproachSpeed * dt && approach < MaxApproachStep)) return false;
 
-    bool Take()
-    {
+        // De handpalm moet naar de pols wijzen
+        Vector3 towardShooter = -fromShooter / distance;
+        bool palmFacesShooter = Vector3.Dot(palmNormal, towardShooter) > MinPalmAlignment;
+        if (!palmFacesShooter) return false;
+
         sinceTap = 0f;
         return true;
     }

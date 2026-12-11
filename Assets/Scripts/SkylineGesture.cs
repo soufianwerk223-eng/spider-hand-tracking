@@ -6,6 +6,8 @@ public sealed class SkylineGesture
     const float ReleaseTime = .19f;
     const float RecoveryTime = .24f;
     const float NeutralTime = .11f;
+    const float OpenHandReleaseTime = .08f;
+    const float WobbleDecayRate = 1.65f;
     float poseTime, openTime, gapTime;
     bool armed;
 
@@ -18,7 +20,8 @@ public sealed class SkylineGesture
         if (!reliable)
         {
             gapTime += dt;
-            poseTime = openTime = 0;
+            poseTime = 0f;
+            openTime = 0f;
             if (gapTime >= RecoveryTime)
             {
                 armed = false;
@@ -36,7 +39,8 @@ public sealed class SkylineGesture
         {
             if (relaxedPose) openTime = 0;
             else openTime += dt;
-            if (openTime < (open ? .08f : ReleaseTime)) return Change.None;
+            float releaseDelay = open ? OpenHandReleaseTime : ReleaseTime;
+            if (openTime < releaseDelay) return Change.None;
             Held = false;
             armed = open;
             poseTime = openTime = 0;
@@ -50,8 +54,19 @@ public sealed class SkylineGesture
         }
         else openTime = 0;
 
-        // Decay a candidate during a short wobble without treating repeated jitter as intention.
-        poseTime = !armed ? 0f : pose ? poseTime + dt : Mathf.Max(0f,poseTime-dt*1.65f);
+        // Een korte trilling telt de opgebouwde tijd af
+        if (!armed)
+        {
+            poseTime = 0f;
+        }
+        else if (pose)
+        {
+            poseTime += dt;
+        }
+        else
+        {
+            poseTime = Mathf.Max(0f, poseTime - dt * WobbleDecayRate);
+        }
         if (poseTime < EngageTime) return Change.None;
         Held = true;
         armed = false;
@@ -69,9 +84,9 @@ public sealed class SkylineGesture
     public static Vector3 SmoothAim(Vector3 previous, Vector3 incoming, float dt)
     {
         if (previous.sqrMagnitude < .0001f) return incoming;
-        float angle = Vector3.Angle(previous,incoming);
-        float rate = Mathf.Lerp(16f,52f,Mathf.InverseLerp(2f,25f,angle));
-        return Vector3.Slerp(previous,incoming,1f-Mathf.Exp(-rate*dt)).normalized;
+        float angle = Vector3.Angle(previous, incoming);
+        float rate = Mathf.Lerp(16f, 52f, Mathf.InverseLerp(2f, 25f, angle));
+        return Vector3.Slerp(previous, incoming, 1f - Mathf.Exp(-rate * dt)).normalized;
     }
 }
 

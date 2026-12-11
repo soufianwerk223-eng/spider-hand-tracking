@@ -1,19 +1,21 @@
 # Spider Hand Tracking
 
-A Unity VR prototype for using your real hands to swing between buildings, climb with open palms and switch wrist gadgets between swing webs and web pellets.
+Een VR-prototype voor de Quest 3S. Maak het webgebaar om tussen gebouwen te slingeren of zet je handpalmen tegen een muur om omhoog te klimmen. Tik met je open hand tegen je pols om van slingerweb naar webprojectiel te wisselen.
 
-The repository root is the **hand-tracking demo and its checks**. The latest [game source snapshot](game-source/v59/README.md) includes swinging, drone combat, the rooftop suit up, and the Unity tests. It does not include third-party assets or an installable Quest build.
+In de hoofdmap staat de demo voor handtracking. De [momentopname van de gamecode](game-source/v59/README.md) laat ook het slingeren, de drones en het aantrekken van je uitrusting zien. Er zit geen installeerbare Quest-versie bij.
 
-- `SkylineHands.cs` reads XR hand joints and distinguishes open hands, fists, pinches and the web gesture.
-- `SkylineGesture.cs` decides when a pose is deliberate and when to release, even if the camera briefly loses the hand.
-- `SkylineModeTap.cs` recognizes one inward tap from an open palm without repeatedly toggling on a held touch.
+## Waar staat wat?
 
-## Run the tracking checks
+- `SkylineHands.cs` leest de vingergewrichten en herkent de gebaren.
+- `SkylineGesture.cs` houdt bij hoe lang je het webgebaar vasthoudt en wanneer je weer loslaat.
+- `SkylineModeTap.cs` herkent één bewuste tik op je pols. Je hand laten liggen wisselt de stand niet opnieuw.
 
-Open this folder as a project in Unity 6.2 (6000.2.2f1). The package manifest installs XR Hands. No headset is needed for the synthetic checks.
+## Handtracking testen
+
+Open de hoofdmap in Unity 6.2 (6000.2.2f1). Voor deze tests heb je geen headset nodig.
 
 ```powershell
 Unity.exe -batchmode -nographics -quit -projectPath "<project folder>" -executeMethod SkylineTrackingChecks.Run -logFile "tracking-checks.log"
 ```
 
-Look for `SKYLINE_TRACKING_OK`. The checks replay gesture noise and brief tracking loss at 45, 72, 90 and 120 samples per second. They do not measure headset performance.
+Zoek in het logbestand naar `SKYLINE_TRACKING_OK`. De tests spelen gebaren en korte trackingonderbrekingen na met 45, 72, 90 en 120 metingen per seconde. Ze meten niet hoe snel het spel draait op de headset.
